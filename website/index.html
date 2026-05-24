@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraPaper - Apple Minimalist Portal</title>
+  
+  <!-- Google Fonts: Outfit & Inter for high-quality Cupertino-like fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Firebase CDN SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Minimal background layers -->
+  <div class="apple-bg-ambient">
+    <div class="glow-orb orb-top"></div>
+    <div class="glow-orb orb-bottom"></div>
+  </div>
+
+  <!-- Header Navigation Bar -->
+  <header class="header">
+    <div class="container navbar">
+      <div class="brand">
+        <i data-lucide="apple" class="logo-icon"></i>
+        <span class="brand-text">AuraPaper</span>
+        <span class="badge-status-server offline" id="server-status">
+          <span class="status-dot"></span> Offline
+        </span>
+      </div>
+
+      <div class="navbar-right">
+        <!-- Detection Status -->
+        <div class="badge-ext disconnected" id="extension-status">
+          <i data-lucide="info" class="badge-icon animate-pulse"></i>
+          <span>Checking extension presence...</span>
+        </div>
+
+        <!-- Google Auth Widget -->
+        <div class="auth-section" id="auth-section">
+          <button class="btn btn-apple" id="login-btn">
+            <i data-lucide="chrome" class="google-icon"></i>
+            <span>Continue with Google</span>
+          </button>
+          
+          <div class="user-pill hidden" id="user-menu">
+            <div class="user-pill-info">
+              <span class="user-pill-name" id="profile-name">Guest</span>
+              <span class="user-pill-tier" id="profile-tier">Basic</span>
+            </div>
+            <img src="" alt="Avatar" class="user-pill-avatar" id="profile-avatar">
+            <button class="btn-logout-icon" id="logout-btn" title="Sign Out">
+              <i data-lucide="log-out"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Apple Showcase -->
+  <section class="hero-section container">
+    <div class="hero-content">
+      <div class="hero-pill-info">AuraWorkspace Series</div>
+      <h1 class="hero-title">Cupertino <span class="highlight-gradient">Minimalism</span></h1>
+      <p class="hero-subtitle">Elevate your daily flow. Browse our high-resolution preset wallpapers, connect your account via Firebase Google Auth, and synchronize layouts to your Chrome New Tab instantly.</p>
+      
+      <div class="hero-actions">
+        <a href="#explore" class="btn btn-primary">
+          <i data-lucide="compass"></i> Browse Presets
+        </a>
+        <button class="btn btn-secondary" id="install-ext-btn">
+          <i data-lucide="download"></i> Load unpacked
+        </button>
+      </div>
+    </div>
+
+    <!-- Apple Browser Mockup frame -->
+    <div class="hero-preview-frame">
+      <div class="browser-header">
+        <div class="browser-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="browser-address">
+          <i data-lucide="lock" style="width: 9px; height: 9px;"></i> chrome://newtab
+        </div>
+      </div>
+      <div class="browser-content">
+        <div class="preview-bg" id="preview-wallpaper"></div>
+        <div class="preview-glass">
+          <div class="preview-clock">09:41</div>
+          <div class="preview-date">Sunday, May 24</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Wallpaper upload bar & catalog section -->
+  <section class="dashboard-controls container" id="explore">
+    <div class="control-header">
+      <h2 class="section-title">Aesthetic Library</h2>
+      <div class="category-filters" id="category-filters">
+        <button class="filter-btn active" data-category="All">All Vibe</button>
+        <button class="filter-btn" data-category="Minimalist">Minimalist</button>
+        <button class="filter-btn" data-category="Cyberpunk">Cyberpunk</button>
+        <button class="filter-btn" data-category="Space">Celestial</button>
+        <button class="filter-btn" data-category="Nature">Zen Nature</button>
+        <button class="filter-btn" data-category="Abstract">Abstract</button>
+      </div>
+    </div>
+
+    <!-- Apple-style custom upload capsule -->
+    <div class="custom-upload-card glass">
+      <div class="upload-info">
+        <div class="icon-circle">
+          <i data-lucide="image-plus" class="upload-icon"></i>
+        </div>
+        <div class="upload-text">
+          <h3>Apply Custom Backdrop</h3>
+          <p>Instantly override your New Tab background by pasting an image URL or uploading a file!</p>
+        </div>
+      </div>
+      <div class="upload-inputs">
+        <input type="text" id="custom-url-input" placeholder="Paste image link URL..." autocomplete="off">
+        <div class="upload-btn-group">
+          <input type="file" id="custom-file-input" style="display: none;" accept="image/*">
+          <button class="btn btn-secondary-sm" id="file-trigger" title="Upload local image">
+            <i data-lucide="upload"></i> File
+          </button>
+          <button class="btn btn-primary-sm" id="apply-custom-btn">
+            <i data-lucide="sparkles"></i> Apply
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wallpapers Catalog Grid -->
+    <div class="wallpapers-grid" id="wallpapers-grid">
+      <!-- Cards dynamically generated -->
+    </div>
+  </section>
+
+  <!-- Google Auth Demo Modal Simulation -->
+  <div class="modal" id="mock-auth-modal">
+    <div class="modal-content glass">
+      <div class="modal-header">
+        <div class="title-with-icon">
+          <i data-lucide="chrome" style="color:#ffffff;"></i>
+          <h3>Continue with Google</h3>
+        </div>
+        <button id="auth-modal-close" class="btn-icon"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Select a simulated user account to experience premium integrations, Google Avatar syncing, and FastAPI backend persistence out-of-the-box!</p>
+        
+        <div class="mock-accounts-list">
+          <div class="mock-account-item" data-name="Sujoy Garai" data-email="sujoy.garai@google.com" data-avatar="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Sujoy" class="mock-avatar">
+            <div class="mock-info">
+              <span class="mock-name">Sujoy Garai</span>
+              <span class="mock-email">sujoy.garai@google.com</span>
+            </div>
+            <span class="mock-badge">Premium</span>
+          </div>
+
+          <div class="mock-account-item" data-name="Aura Explorer" data-email="explorer@aurapaper.io" data-avatar="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Explorer" class="mock-avatar">
+            <div class="mock-info">
+              <span class="mock-name">Aura Explorer</span>
+              <span class="mock-email">explorer@aurapaper.io</span>
+            </div>
+            <span class="mock-badge">Free</span>
+          </div>
+        </div>
+
+        <div class="info-alert">
+          <i data-lucide="info" style="width: 14px; height: 14px; flex-shrink: 0; color: #ffffff;"></i>
+          <span>To configure your actual Google Firebase credentials, open <code style="background:rgba(255,255,255,0.08); padding:0.1rem 0.3rem; border-radius:4px;">app.js</code> and edit the <code style="color:#ffffff">firebaseConfig</code> keys.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Overlay -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="footer-area">
+    <div class="container footer-content">
+      <p>© 2026 AuraPaper Studio. Simple & Premium design inspired by Cupertino.</p>
+      <div class="footer-links">
+        <a href="#explore">Library</a>
+        <a href="http://localhost:8000/docs" target="_blank">Swagger Docs</a>
+        <a href="admin.html">Admin Console</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

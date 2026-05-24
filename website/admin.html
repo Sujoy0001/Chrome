@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraPaper Admin - Cupertino Portal Control</title>
+  <!-- Google Fonts Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+  <!-- Custom styling overrides for Admin layout -->
+  <style>
+    .admin-container {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 3rem;
+      padding-top: 3rem;
+      padding-bottom: 5rem;
+    }
+    
+    .admin-form-card {
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+      padding: 1.75rem;
+      border-radius: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--purple-neon);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.15);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 1rem;
+    }
+
+    .checkbox-group input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--purple-neon);
+      cursor: pointer;
+    }
+
+    .btn-admin-submit {
+      width: 100%;
+      background: #ffffff;
+      color: #000000;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: var(--transition-fast);
+      margin-top: 1.5rem;
+    }
+
+    .btn-admin-submit:hover {
+      background: #e5e5e5;
+      transform: translateY(-1px);
+    }
+
+    .admin-catalog-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .admin-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 1rem;
+    }
+
+    .admin-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .admin-card {
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+    }
+
+    .admin-card-img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/10;
+    }
+
+    .admin-card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .admin-card-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .admin-card-meta h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .admin-card-meta p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-admin-delete {
+      width: 100%;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      padding: 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: var(--transition-fast);
+    }
+
+    .btn-admin-delete:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+
+    @media (max-width: 900px) {
+      .admin-container {
+        grid-template-columns: 1fr;
+      }
+      .admin-form-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="apple-bg-ambient">
+    <div class="glow-orb orb-top" style="background: rgba(168, 85, 247, 0.15)"></div>
+    <div class="glow-orb orb-bottom" style="background: rgba(59, 130, 246, 0.15)"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="header">
+    <div class="container navbar">
+      <div class="brand">
+        <i data-lucide="shield-check" class="logo-icon" style="color: #10b981;"></i>
+        <span class="brand-text">AuraPaper <span style="font-weight: 300; font-size: 0.85em;">Admin</span></span>
+        <span class="badge-status-server offline" id="server-status">
+          <span class="status-dot"></span> Offline
+        </span>
+      </div>
+
+      <div class="navbar-right">
+        <a href="index.html" class="btn btn-secondary" style="padding: 0.45rem 1rem; border-radius: 8px; font-size: 0.75rem;">
+          <i data-lucide="eye"></i> User View
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Split Admin Console Workspace -->
+  <main class="container admin-container">
+    
+    <!-- Left Column: Add/Register Form -->
+    <aside class="admin-form-card glass">
+      <h3 class="section-title" style="font-size: 1.25rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i data-lucide="plus-circle" style="color:var(--purple-neon)"></i> Register Vibe
+      </h3>
+      
+      <form id="add-wallpaper-form" onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <label for="wp-id">Unique Identifier ID</label>
+          <input type="text" id="wp-id" placeholder="e.g. cozy-rain" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="wp-name">Wallpaper Name</label>
+          <input type="text" id="wp-name" placeholder="e.g. Cozy Kyoto Rain" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="wp-category">Style Category</label>
+          <select id="wp-category" required>
+            <option value="Minimalist">Minimalist</option>
+            <option value="Cyberpunk">Cyberpunk</option>
+            <option value="Space">Celestial</option>
+            <option value="Nature">Zen Nature</option>
+            <option value="Abstract">Abstract</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="wp-photographer">Photographer Credit</label>
+          <input type="text" id="wp-photographer" placeholder="e.g. Sujoy Garai" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="wp-url">Direct Image link URL</label>
+          <input type="url" id="wp-url" placeholder="https://images.unsplash.com/..." required autocomplete="off">
+        </div>
+
+        <label class="checkbox-group">
+          <input type="checkbox" id="wp-premium">
+          <span>Restrict to Premium tier users</span>
+        </label>
+
+        <button type="submit" class="btn-admin-submit" id="submit-btn">
+          <i data-lucide="cloud-upload"></i> Upload & Sync
+        </button>
+      </form>
+    </aside>
+
+    <!-- Right Column: Database Records List -->
+    <section class="admin-catalog-section">
+      <div class="admin-header-row">
+        <div>
+          <h2 class="section-title" style="font-size: 1.5rem;">Aura Database</h2>
+          <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.25rem;">Active entries saved dynamically in local wallpapers.json</p>
+        </div>
+        <span class="badge" style="font-size: 0.75rem;" id="catalog-count">0 wallpapers</span>
+      </div>
+
+      <!-- Wallpaper Cards Listing Grid -->
+      <div class="admin-list-grid" id="admin-list-grid">
+        <!-- Filled dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification Overlay -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="footer-area">
+    <div class="container footer-content">
+      <p>© 2026 AuraPaper Studio. Private Administration Panel Console.</p>
+      <div class="footer-links">
+        <a href="index.html">User Portal</a>
+        <a href="http://localhost:8000/docs" target="_blank">Swagger Documentation</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>

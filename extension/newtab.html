@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraWorkspace - Cupertino Edition</title>
+  <!-- Google Fonts: Outfit & Inter for high-quality Apple-like typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+
+  <!-- Fullscreen Wallpaper Canvas -->
+  <div class="wallpaper-container">
+    <div id="wallpaper-bg" class="wallpaper-bg"></div>
+    <div id="wallpaper-overlay" class="wallpaper-overlay"></div>
+  </div>
+
+  <!-- Apple-Style Minimal Workspace -->
+  <main class="workspace-container">
+    
+    <!-- Reworked Cupertino Double-Column Grid (Centered on Screen, Header Removed) -->
+    <div class="dashboard-grid">
+      
+      <!-- Left Column: Premium Digital Wall-Clock & Large Calendar Date -->
+      <section class="grid-column left-column">
+        
+        <!-- Large Apple-style clock -->
+        <div class="time-block" id="widget-clock-container">
+          <div class="time-hours-mins" id="clock-time">09:41</div>
+          <div class="time-secs" id="clock-seconds">00</div>
+        </div>
+
+        <!-- Vertical Calendar Stack -->
+        <div class="calendar-block">
+          <div class="calendar-date-number" id="cal-date">24</div>
+          <div class="calendar-sub">
+            <span class="calendar-day" id="cal-day">Sunday</span>
+            <span class="calendar-divider">/</span>
+            <span class="calendar-month" id="cal-month">May</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Search bar, Premium AI Workspace, Social bookmarks -->
+      <section class="grid-column right-column">
+        
+        <!-- Premium Google Search Bar -->
+        <div class="search-block">
+          <div class="search-input-wrapper">
+            <!-- Inline Search Icon -->
+            <svg class="search-bar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" placeholder="Search Google..." autocomplete="off">
+            <button class="search-clear-btn" id="search-clear-btn">
+              <!-- Inline X icon -->
+              <svg style="width: 14px; height: 14px; color: var(--text-secondary);" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Tab / AI Workspace -->
+        <div class="section-card glass">
+          <h3 class="section-heading">
+            <!-- Inline CPU Icon -->
+            <svg style="width: 14px; height: 14px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
+            Intellect Workspace
+          </h3>
+          <div class="ai-hub-grid">
+            <a href="https://chatgpt.com" target="_blank" class="ai-button">
+              <div class="ai-icon-bg bg-openai">
+                <!-- Inline OpenAI Spiral Representation -->
+                <svg class="ai-icon-lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5-2.5-1-6 1.5-7.5l6-3.5c2.5-1.5 6-1 7.5 1.5s1 6-1.5 7.5l-6 3.5c-2.5 1.5-6 1-7.5-1.5z"></path>
+                  <path d="M12 3v18M3 12h18M5.5 5.5l13 13M18.5 5.5l-13 13"></path>
+                </svg>
+              </div>
+              <span class="ai-name">ChatGPT</span>
+            </a>
+
+            <a href="https://claude.ai" target="_blank" class="ai-button">
+              <div class="ai-icon-bg bg-claude">
+                <!-- Inline Minimal Crown Icon -->
+                <svg class="ai-icon-lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 10h-4V6a2 2 0 0 0-4 0v4H6a2 2 0 0 0 0 4h4v4a2 2 0 0 0 4 0v-4h4a2 2 0 0 0 0-4z"></path>
+                </svg>
+              </div>
+              <span class="ai-name">Claude</span>
+            </a>
+
+            <a href="https://gemini.google.com" target="_blank" class="ai-button">
+              <div class="ai-icon-bg bg-gemini">
+                <!-- Inline Google Sparkle Sparkle -->
+                <svg class="ai-icon-lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 7.92c0 .13-.01.263-.01.393 0 .13.01.263.01.393a7.5 7.5 0 0 0-7.92 7.92c-.13 0-.26 0-.393 0a7.5 7.5 0 0 0-7.92-7.92c0-.13.01-.263.01-.393 0-.13-.01-.263-.01-.393A7.5 7.5 0 0 0 12 3z"></path>
+                </svg>
+              </div>
+              <span class="ai-name">Gemini</span>
+            </a>
+
+            <a href="https://chat.deepseek.com" target="_blank" class="ai-button">
+              <div class="ai-icon-bg bg-deepseek">
+                <!-- Inline Brain Grid Representation -->
+                <svg class="ai-icon-lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                  <path d="M12 6v12M6 12h12M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"></path>
+                </svg>
+              </div>
+              <span class="ai-name">DeepSeek</span>
+            </a>
+
+            <a href="https://x.com/i/grok" target="_blank" class="ai-button">
+              <div class="ai-icon-bg bg-grok">
+                <!-- Inline Grok Slash Logo Representation -->
+                <svg class="ai-icon-lucide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="20" x2="20" y2="4"></line>
+                  <line x1="14" y1="20" x2="20" y2="14"></line>
+                  <line x1="4" y1="10" x2="10" y2="4"></line>
+                </svg>
+              </div>
+              <span class="ai-name">Grok</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Social Bookmarks Tab -->
+        <div class="section-card glass">
+          <h3 class="section-heading">
+            <!-- Inline Share Icon -->
+            <svg style="width: 14px; height: 14px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            Social Dial
+          </h3>
+          <div class="social-hub-grid">
+            <a href="https://google.com" target="_blank" class="social-button">
+              <div class="social-icon-wrapper">
+                <!-- Inline Google G-Logo or Search icon -->
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </div>
+              <span class="social-name">Google</span>
+            </a>
+
+            <a href="https://linkedin.com" target="_blank" class="social-button">
+              <div class="social-icon-wrapper">
+                <!-- Inline LinkedIn Icon -->
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </div>
+              <span class="social-name">LinkedIn</span>
+            </a>
+
+            <a href="https://github.com" target="_blank" class="social-button">
+              <div class="social-icon-wrapper">
+                <!-- Inline GitHub Icon -->
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </div>
+              <span class="social-name">GitHub</span>
+            </a>
+
+            <a href="https://facebook.com" target="_blank" class="social-button">
+              <div class="social-icon-wrapper">
+                <!-- Inline Facebook Icon -->
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              </div>
+              <span class="social-name">Facebook</span>
+            </a>
+
+            <a href="https://reddit.com" target="_blank" class="social-button">
+              <div class="social-icon-wrapper">
+                <!-- Inline Reddit Alien Representation -->
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8c1.657 0 3 .895 3 2s-1.343 2-3 2-3-.895-3-2 1.343-2 3-2z"></path><circle cx="12" cy="5" r="1"></circle><path d="M12 6v2"></path></svg>
+              </div>
+              <span class="social-name">Reddit</span>
+            </a>
+
+            <a href="https://x.com" target="_blank" class="social-button">
+              <div class="social-icon-wrapper">
+                <!-- Inline X Icon -->
+                <svg class="social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="4"></line><line x1="4" y1="4" x2="20" y2="20"></line></svg>
+              </div>
+              <span class="social-name">X (Twitter)</span>
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Apple-style Settings Panel Slide-out Trigger -->
+    <button id="settings-toggle" class="dock-settings-btn" title="System Settings">
+      <!-- Inline Sliders Icon -->
+      <svg style="width: 16px; height: 16px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+    </button>
+  </main>
+
+  <!-- Cupertino Styled Sidebar Drawer (Settings) -->
+  <aside class="apple-sidebar" id="settings-drawer">
+    <div class="apple-sidebar-header">
+      <h2>System Preferences</h2>
+      <button id="settings-close" class="btn-sidebar-close">
+        <!-- Inline Chevron Right Icon -->
+        <svg style="width: 18px; height: 18px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="apple-sidebar-body">
+      
+      <!-- Backdrop Styling Section -->
+      <div class="sidebar-section">
+        <h3>Optics & Blurring</h3>
+        
+        <div class="range-group">
+          <div class="range-meta">
+            <span>Frosted Blur</span>
+            <span id="blur-val">10px</span>
+          </div>
+          <input type="range" id="slider-blur" min="0" max="40" value="10">
+        </div>
+
+        <div class="range-group">
+          <div class="range-meta">
+            <span>Dim Overlay</span>
+            <span id="dim-val">30%</span>
+          </div>
+          <input type="range" id="slider-dim" min="0" max="80" value="30">
+        </div>
+      </div>
+
+      <!-- Reset & Web Portal Links -->
+      <div class="sidebar-section">
+        <h3>Aura Tools</h3>
+        <button id="reset-wallpaper-btn" class="btn-sidebar-secondary">
+          <!-- Inline Rotate-CCW Icon -->
+          <svg style="width: 14px; height: 14px; margin-right: 4px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><polyline points="3 3 3 8 8 8"></polyline></svg>
+          Restore Default Wallpaper
+        </button>
+        
+        <a href="http://localhost:8080" target="_blank" class="btn-sidebar-primary">
+          <!-- Inline External Link Icon -->
+          <svg style="width: 14px; height: 14px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          Launch Companion Portal
+        </a>
+        <a href="http://localhost:8080/admin.html" target="_blank" class="btn-sidebar-secondary" style="margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 4px;">
+          <!-- Inline Shield Check Icon -->
+          <svg style="width: 14px; height: 14px;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 11 11 13 15 9"></polyline></svg>
+          Launch Admin Console
+        </a>
+      </div>
+
+    </div>
+  </aside>
+
+</body>
+</html>
